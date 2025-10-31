@@ -1,0 +1,500 @@
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ef 100%);
+  color: #222;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  color: #fff;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  animation: slideDown 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #eab308;
+  text-shadow: 1px 2px 8px #0002;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  transition: max-height 0.3s;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.nav-links li a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #eab308;
+  transition: width 0.3s;
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+}
+
+.nav-links li a:hover {
+  color: #eab308;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #eab308 0%, #fbbf24 100%);
+  padding: 3rem 1rem 2rem 1rem;
+  min-height: 60vh;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-content {
+  flex: 1 1 320px;
+  max-width: 500px;
+  color: #222;
+  z-index: 2;
+  animation: slideUp 1s 0.2s backwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  color: #222;
+  text-shadow: 1px 2px 8px #fff3;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: #222;
+  color: #eab308;
+  padding: 0.9rem 2.2rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 16px #0002;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.cta-btn:hover {
+  background: #eab308;
+  color: #222;
+  transform: scale(1.08);
+}
+
+.hero-img {
+  flex: 1 1 240px;
+  max-width: 350px;
+  width: 100%;
+  border-radius: 20px;
+  margin: 2rem 0 0 2rem;
+  box-shadow: 0 8px 32px #0003;
+  animation: floatImg 2.5s infinite alternate;
+}
+
+@keyframes floatImg {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+/* Services Section */
+.services {
+  background: #fff;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 2.2rem;
+  color: #eab308;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.service-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.service {
+  background: #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #0001;
+  padding: 2rem 1.5rem;
+  width: 260px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeInUp 0.8s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 8px 24px #eab30833;
+}
+
+.service img {
+  width: 60px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 2px 8px #eab30844);
+}
+
+.service h3 {
+  color: #222;
+  font-size: 1.3rem;
+  margin-bottom: 0.7rem;
+  font-weight: 600;
+}
+
+.service p {
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Booking Section */
+.booking {
+  background: linear-gradient(120deg, #eab308 0%, #fbbf24 100%);
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.booking h2 {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.booking-form {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #0001;
+  display: inline-block;
+  padding: 2rem 2rem 1.5rem 2rem;
+  max-width: 400px;
+  width: 100%;
+  animation: fadeIn 1s 0.2s backwards;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #eab30855;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f8fafc;
+  transition: border 0.2s;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border: 1.5px solid #eab308;
+  outline: none;
+}
+
+.booking-form button {
+  background: #eab308;
+  color: #222;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #eab30833;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.booking-form button:hover {
+  background: #222;
+  color: #eab308;
+  transform: scale(1.05);
+}
+
+/* Testimonials Section */
+.testimonials {
+  background: #fff;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 2rem;
+  color: #eab308;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.testimonial-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.testimonial {
+  background: #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #0001;
+  padding: 1.5rem 1.2rem;
+  width: 320px;
+  font-style: italic;
+  position: relative;
+  animation: fadeInUp 0.8s;
+}
+
+.testimonial:before {
+  content: "“";
+  font-size: 3rem;
+  color: #eab30899;
+  position: absolute;
+  left: 16px;
+  top: 8px;
+}
+
+.testimonial span {
+  display: block;
+  margin-top: 1rem;
+  color: #222;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Contact Section */
+.contact {
+  background: linear-gradient(120deg, #eab308 0%, #fbbf24 100%);
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.contact-info {
+  margin-bottom: 1.5rem;
+  color: #222;
+  font-size: 1.1rem;
+}
+
+.map img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #0001;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 1.2rem 0;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .hero-img {
+    margin: 2rem auto 0 auto;
+  }
+  .service-list,
+  .testimonial-list {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 1rem;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .nav-links {
+    flex-direction: column;
+    background: #222;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 180px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s;
+    box-shadow: 0 8px 24px #0002;
+    border-radius: 0 0 12px 12px;
+  }
+  .nav-links.open {
+    max-height: 400px;
+    padding: 1rem 0;
+  }
+  .nav-links li {
+    margin: 0.7rem 0;
+    text-align: right;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .services h2,
+  .booking h2,
+  .testimonials h2,
+  .contact h2 {
+    font-size: 1.3rem;
+  }
+  .service,
+  .testimonial {
+    width: 95vw;
+    padding: 1.2rem 0.5rem;
+  }
+  .booking-form {
+    padding: 1.2rem 0.5rem;
+  }
+}
+
+/* Animations for attention */
+@keyframes attention {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #eab30844;
+  }
+  50% {
+    box-shadow: 0 0 24px 8px #eab30888;
+  }
+}
+
+.cta-btn,
+.booking-form button {
+  animation: attention 2.5s infinite;
+}

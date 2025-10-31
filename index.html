@@ -1,0 +1,160 @@
+<head>
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Brose Barber Shop</title>
+      <link rel="stylesheet" href="index.css" />
+      <meta
+        name="description"
+        content="Brose Barber Shop offers premium haircuts, shaves, and grooming services. Book your appointment online and experience the best barber in town!"
+      />
+      <script defer>
+        // Mobile menu toggle only (no booking JS needed)
+        document.addEventListener("DOMContentLoaded", function () {
+          const menuBtn = document.getElementById("menu-btn");
+          const navLinks = document.getElementById("nav-links");
+          menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("open");
+          });
+        });
+      </script>
+    </head>
+    <body>
+      <!-- Navigation -->
+      <nav class="navbar">
+        <div class="logo">Brose Barber</div>
+        <button id="menu-btn" class="menu-btn" aria-label="Open navigation">
+          ;
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#booking">Book Now</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Hero Section -->
+      <header class="hero">
+        <div class="hero-content">
+          <h1>Look Sharp, Feel Great</h1>
+          <p>
+            Premium haircuts, shaves, and grooming in a modern, friendly
+            atmosphere.
+          </p>
+          <a href="#booking" class="cta-btn">Book Your Appointment</a>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+          alt="Barber at work"
+          class="hero-img"
+        />
+      </header>
+
+      <!-- Services Section -->
+      <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="service-list">
+          <div class="service">
+            <img
+              src="https://img.icons8.com/ios-filled/100/000000/haircut.png"
+              alt="Haircut"
+            />
+            <h3>Haircuts</h3>
+            <p>Classic, modern, and custom styles for all ages.</p>
+          </div>
+          <div class="service">
+            <img
+              src="https://img.icons8.com/ios-filled/100/000000/razor.png"
+              alt="Shave"
+            />
+            <h3>Shaves</h3>
+            <p>Hot towel shaves and beard trims for a clean, sharp look.</p>
+          </div>
+          <div class="service">
+            <img
+              src="https://img.icons8.com/ios-filled/100/000000/comb.png"
+              alt="Grooming"
+            />
+            <h3>Grooming</h3>
+            <p>
+              Eyebrow, mustache, and facial grooming for the finishing touch.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Section -->
+      <section class="booking" id="booking">
+        <h2>Book an Appointment</h2>
+        <form
+          id="booking-form"
+          class="booking-form"
+          action="https://formspree.io/f/meogajqr"
+          method="POST"
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value="New Booking Request from Brose Barber Shop"
+          />
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="tel" name="phone" placeholder="Phone Number" required />
+          <input type="time" name="time" placeholder="Your Time" required />
+          <input type="date" name="date" required />
+          <select name="service" required>
+            <option value="">Select Service</option>
+            <option value="haircut">Haircut</option>
+            <option value="shave">Shave</option>
+            <option value="grooming">Grooming</option>
+          </select>
+          <button type="submit">Book Now</button>
+        </form>
+        <p style="margin-top: 1rem; font-size: 0.95em; color: #444"></p>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="testimonials" id="testimonials">
+        <h2>What Our Clients Say</h2>
+        <div class="testimonial-list">
+          <div class="testimonial">
+            <p>
+              "Best barber in town! Always leave looking fresh and feeling
+              confident."
+            </p>
+            <span>- Mike D.</span>
+          </div>
+          <div class="testimonial">
+            <p>
+              "Friendly staff, clean shop, and top-notch service every time."
+            </p>
+            <span>- Sarah K.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+          <p><strong>Address:</strong> 3947 RoseBud Park Drive,</p>
+          <p><strong>Phone:</strong> (770)-276-6752</p>
+          <p><strong>Email:</strong> brosetoe9@gmail.com</p>
+        </div>
+        <div class="map">
+          <img
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+            alt="Map to Brose Barber Shop"
+          />
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p>&copy; 2024 Brose Barber Shop. All rights reserved.</p>
+      </footer>
+    </body>
+  </html>
+</head>
