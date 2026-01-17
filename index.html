@@ -1,7 +1,6 @@
-<head>
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Brose Barber Shop</title>
@@ -15,18 +14,31 @@
         document.addEventListener("DOMContentLoaded", function () {
           const menuBtn = document.getElementById("menu-btn");
           const navLinks = document.getElementById("nav-links");
+
+          if (!menuBtn || !navLinks) {
+            return;
+          }
+
           menuBtn.addEventListener("click", function () {
-            navLinks.classList.toggle("open");
+            const isOpen = navLinks.classList.toggle("open");
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
           });
         });
       </script>
     </head>
-    <body>
+  <body>
       <!-- Navigation -->
       <nav class="navbar">
         <div class="logo">Brose Barber</div>
-        <button id="menu-btn" class="menu-btn" aria-label="Open navigation">
-          ;
+        <button
+          id="menu-btn"
+          class="menu-btn"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
         </button>
         <ul class="nav-links" id="nav-links">
           <li><a href="#services">Services</a></li>
@@ -112,7 +124,6 @@
           </select>
           <button type="submit">Book Now</button>
         </form>
-        <p style="margin-top: 1rem; font-size: 0.95em; color: #444"></p>
       </section>
 
       <!-- Testimonials Section -->
@@ -155,6 +166,5 @@
       <footer>
         <p>&copy; 2024 Brose Barber Shop. All rights reserved.</p>
       </footer>
-    </body>
-  </html>
-</head>
+  </body>
+</html>
